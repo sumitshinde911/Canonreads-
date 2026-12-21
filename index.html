@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canon Reads — Books & Manga Checklist</title>
+<meta name="description" content="Canon Reads is a free, minimal dark-editorial books and manga checklist to track your reading list.">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta property="og:title" content="Canon Reads — Books & Manga Checklist">
+  <meta property="og:description" content="Track books, authors, and manga series volumes in a minimal dark reading checklist.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Moving Philosophy Tapes + Statues Background -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="tape-strip tape-1">
+      <div class="tape-track">
+        <span>THE UNEXAMINED LIFE IS NOT WORTH LIVING — SOCRATES • STAND OUT OF MY SUNLIGHT — DIOGENES • BECOME WHO YOU ARE — NIETZSCHE • A BOOK MUST BE THE AXE FOR THE FROZEN SEA WITHIN US — KAFKA • </span>
+        <span>THE UNEXAMINED LIFE IS NOT WORTH LIVING — SOCRATES • STAND OUT OF MY SUNLIGHT — DIOGENES • BECOME WHO YOU ARE — NIETZSCHE • A BOOK MUST BE THE AXE FOR THE FROZEN SEA WITHIN US — KAFKA • </span>
+      </div>
+    </div>
+    <div class="tape-strip tape-2">
+      <div class="tape-track reverse">
+        <span>HE WHO HAS A WHY CAN BEAR ALMOST ANY HOW — NIETZSCHE • I KNOW THAT I KNOW NOTHING — SOCRATES • BE REALISTIC, PLAN FOR A MIRACLE — OSHO • MAN IS CONDEMNED TO BE FREE — SARTRE • </span>
+        <span>HE WHO HAS A WHY CAN BEAR ALMOST ANY HOW — NIETZSCHE • I KNOW THAT I KNOW NOTHING — SOCRATES • BE REALISTIC, PLAN FOR A MIRACLE — OSHO • MAN IS CONDEMNED TO BE FREE — SARTRE • </span>
+      </div>
+    </div>
+    <div class="tape-strip tape-3">
+      <div class="tape-track">
+        <span>WE SUFFER MORE IN IMAGINATION THAN IN REALITY — SENECA • LIVE WITHOUT PRETENDING — DIOGENES • FREEDOM IS THE FREEDOM TO SAY TWO PLUS TWO MAKE FOUR — ORWELL • </span>
+        <span>WE SUFFER MORE IN IMAGINATION THAN IN REALITY — SENECA • LIVE WITHOUT PRETENDING — DIOGENES • FREEDOM IS THE FREEDOM TO SAY TWO PLUS TWO MAKE FOUR — ORWELL • </span>
+      </div>
+    </div>
+    <div class="statue-layer"></div>
+  </div>
+
+  <div class="app">
+
+        <header class="header">
+      <div class="brand">
+        <div class="logo-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b0c0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 5h14M6.5 8h11M8.5 8v10M12 8v10M15.5 8v10M5 18h14M4 21h16" />
+          </svg>
+
+        </div>
+        <div class="brand-name">Canon<span style="color:#e64848;">.</span></div>
+      </div>
+      <div class="stats-pill" id="statsPill">0 Unread • 0 Done</div>
+    </header>
+
+
+    <div class="search-box">
+      <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="M21 21l-4.3-4.3"/>
+      </svg>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search any book, author, manga, or topic..."
+        autocomplete="off"
+      />
+      <button id="clearBtn" class="clear-btn" aria-label="Clear search">×</button>
+    </div>
+
+        
+
+
+    <div id="searchPanel" class="search-panel">
+      <div class="search-head">
+        <span id="searchHeadText">Search Results</span>
+        <button class="close-results" onclick="closeSearch()">Close ✕</button>
+      </div>
+      <div id="searchResults"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabUnread">Want to Read (0)</button>
+      <button class="tab-btn" id="tabDone">Completed (0)</button>
+    </div>
+
+    <div id="bookList" class="list"></div>
+
+    <button id="openManualBtn" class="manual-btn">+ Add Custom Book Manually</button>
+  </div>
+
+      <div class="sponsor-bar">
+
+    <div class="sponsor-inner">
+      <div><strong>Sponsored:</strong> Promote your book or brand here <a href="mailto:sumitshinde0060@gmail.com?subject=Sponsor%20Canon%20Reads">Advertise</a></div>
+      <span class="ad-badge">Ad</span>
+    </div>
+    </div>
+
+  <div id="manualModal" class="modal-bg">
+    <div class="modal">
+      <h3>Add Book Manually</h3>
+      <input type="text" id="manualTitle" class="field" placeholder="Book or Manga Title" />
+      <input type="text" id="manualAuthor" class="field" placeholder="Author Name" />
+      <select id="manualType" class="field">
+        <option value="Book">Book / Novel</option>
+        <option value="Manga">Manga</option>
+        <option value="Manhwa">Manhwa</option>
+      </select>
+      <div class="modal-actions">
+        <button id="cancelManual" class="btn-cancel">Cancel</button>
+        <button id="saveManual" class="btn-save">Add to List</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>
