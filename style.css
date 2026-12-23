@@ -529,21 +529,11 @@ body {
 /* Desktop & Tablet Layout Fix */
 @media (min-width: 768px) {
   .app {
-    width: 92%;
-    max-width: 860px;
+    width: 90%;
+    max-width: 660px;
     margin-left: auto;
     margin-right: auto;
-    padding-top: 32px;
-  }
-
-  .app .header {
-    margin-bottom: 20px;
-  }
-
-  .app input {
-    font-size: 16px;
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding-top: 28px;
+    zoom: 1.3;
   }
 }
-
