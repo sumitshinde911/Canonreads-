@@ -526,3 +526,24 @@ body {
 .vol-tracker { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border); border-radius: 8px; padding: 3px 5px; }
 .vol-step-btn { width: 24px; height: 24px; border-radius: 6px; border: none; background: rgba(242, 237, 228, 0.12); color: var(--paper); font-size: 14px; font-weight: 700; cursor: pointer; }
 .vol-count-btn { background: none; border: none; color: var(--paper); font-family: 'Space Mono', monospace; font-size: 11px; padding: 0 6px; cursor: pointer; }
+/* Desktop & Tablet Layout Fix */
+@media (min-width: 768px) {
+  .app {
+    width: 92%;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 32px;
+  }
+
+  .app .header {
+    margin-bottom: 20px;
+  }
+
+  .app input {
+    font-size: 16px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+}
+
